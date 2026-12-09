@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CONCOR Enquiry Form</title>
+<style>
+  body { font-family: Arial, sans-serif; background-color: #ffffff; display: flex; justify-content: center; padding: 20px; margin: 0; }
+  .form-container { width: 100%; max-width: 650px; background: #ffffff; padding: 10px; }
+  .logo-container { text-align: center; margin-bottom: 20px; }
+  .section-title { font-size: 17px; font-weight: bold; color: #0d5c9d; border-bottom: 2px solid #0d5c9d; padding-bottom: 4px; margin: 24px 0 14px; }
+  .form-group { margin-bottom: 18px; }
+  .form-group label { display: block; font-size: 15px; font-weight: bold; color: #000000; margin-bottom: 6px; }
+  .required-asterisk { color: #c00000; margin-left: 2px; }
+  .form-group input[type="text"], .form-group input[type="tel"], .form-group input[type="email"],
+  .form-group select, .form-group textarea { width: 100%; padding: 8px 10px; font-size: 14px; border: 1px solid #767676; border-radius: 2px; box-sizing: border-box; background-color: #ffffff; }
+  .form-group textarea { height: 100px; resize: vertical; }
+  .row { display: flex; gap: 10px; }
+  .row .col { flex: 1; }
+  .phone-row .code { flex: 0 0 170px; }
+  .error { color: #c00000; font-size: 13px; margin-top: 4px; display: none; }
+  .invalid { border-color: #c00000 !important; }
+  .submit-btn { width: 100%; background-color: #0d5c9d; color: #ffffff; border: none; padding: 12px; font-size: 15px; font-weight: bold; cursor: pointer; border-radius: 2px; }
+  .submit-btn:hover { background-color: #0a4678; }
+  .submit-btn:disabled { background-color: #7f9fbf; cursor: wait; }
+  #thankYou { display: none; text-align: center; padding: 30px 10px; }
+  #thankYou h2 { color: #0d5c9d; }
+  #thankYou p { font-size: 15px; line-height: 1.6; color: #333; }
+  @media (max-width: 520px) { .row { flex-direction: column; gap: 0; } .phone-row .code { flex: 1; } }
+</style>
+</head>
+<body>
+
+<div class="form-container">
+  <div class="logo-container">
+    <img alt="CONCOR logo" src="https://containercorporationofindialtd3--dev.sandbox.file.force.com/file-asset-public/containercorporationofindialtdconco3?oid=00DC40000058qD3" style="width: 198.788px; height: 152.55px;" title="CONCOR" />
+  </div>
+
+  <!-- Hidden frame: Salesforce receives the post here so the visitor stays on this page -->
+  <iframe name="sf_target" id="sf_target" style="display:none;"></iframe>
+
+  <form id="enquiryForm" action="https://containercorporationofindialtd3--dev.sandbox.my.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8&orgId=00DC40000058qD3" method="POST" target="sf_target" novalidate>
+
+    <input type="hidden" name="oid" value="00DC40000058qD3">
+    <input type="hidden" name="retURL" value="https://www.concorindia.co.in/thank-you">
+    <input type="hidden" name="lead_source" value="Website">
+    <!-- Final phone value "+91 9876543210" is built here on submit -->
+    <input type="hidden" id="phone" name="phone">
+
+    <div class="section-title">Contact Details</div>
+
+    <div class="row">
+      <div class="form-group col">
+        <label for="first_name">First Name<span class="required-asterisk">*</span></label>
+        <input id="first_name" maxlength="40" name="first_name" type="text" />
+        <div class="error" id="err_first_name">Please enter your first name.</div>
+      </div>
+      <div class="form-group col">
+        <label for="last_name">Last Name<span class="required-asterisk">*</span></label>
+        <input id="last_name" maxlength="80" name="last_name" type="text" />
+        <div class="error" id="err_last_name">Please enter your last name.</div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="company">Company<span class="required-asterisk">*</span></label>
+      <input id="company" maxlength="255" name="company" type="text" />
+      <div class="error" id="err_company">Please enter your company name.</div>
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email<span class="required-asterisk">*</span></label>
+      <input id="email" maxlength="80" name="email" type="email" placeholder="name@company.com" />
+      <div class="error" id="err_email">Please enter a valid email address.</div>
+    </div>
+
+    <div class="form-group">
+      <label for="phone_number">Phone<span class="required-asterisk">*</span></label>
+      <div class="row phone-row">
+        <div class="code">
+          <select id="country_code" aria-label="Country code">
+            <option value="+91" selected>India (+91)</option>
+            <option value="+1">USA / Canada (+1)</option>
+            <option value="+44">United Kingdom (+44)</option>
+            <option value="+971">UAE (+971)</option>
+            <option value="+65">Singapore (+65)</option>
+            <option value="+49">Germany (+49)</option>
+            <option value="+86">China (+86)</option>
+            <option value="+81">Japan (+81)</option>
+            <option value="+880">Bangladesh (+880)</option>
+            <option value="+977">Nepal (+977)</option>
+            <option value="+94">Sri Lanka (+94)</option>
+            <option value="other">Other</option>
+          </select>
+          <input id="custom_code" type="text" maxlength="5" placeholder="+code" style="display:none; margin-top:6px;" />
+        </div>
+        <div class="col">
+          <input id="phone_number" type="tel" maxlength="15" placeholder="9876543210" />
+        </div>
+      </div>
+      <div class="error" id="err_phone">Please enter a valid phone number (6-15 digits) with country code.</div>
+    </div>
+
+    <div class="section-title">Location / Address</div>
+
+    <div class="form-group">
+      <label for="street">Street Address</label>
+      <textarea id="street" name="street" maxlength="255" style="height:70px;" placeholder="Building, street, area"></textarea>
+    </div>
+
+    <div class="row">
+      <div class="form-group col">
+        <label for="city">City<span class="required-asterisk">*</span></label>
+        <input id="city" maxlength="40" name="city" type="text" />
+        <div class="error" id="err_city">Please enter your city.</div>
+      </div>
+      <div class="form-group col">
+        <label for="state">State / Province<span class="required-asterisk">*</span></label>
+        <input id="state" maxlength="80" name="state" type="text" />
+        <div class="error" id="err_state">Please enter your state.</div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="form-group col">
+        <label for="zip">Postal Code</label>
+        <input id="zip" maxlength="20" name="zip" type="text" />
+      </div>
+      <div class="form-group col">
+        <label for="country">Country<span class="required-asterisk">*</span></label>
+        <select id="country" name="country">
+          <option value="India" data-code="+91" selected>India</option>
+          <option value="United States" data-code="+1">United States</option>
+          <option value="United Kingdom" data-code="+44">United Kingdom</option>
+          <option value="United Arab Emirates" data-code="+971">United Arab Emirates</option>
+          <option value="Singapore" data-code="+65">Singapore</option>
+          <option value="Germany" data-code="+49">Germany</option>
+          <option value="China" data-code="+86">China</option>
+          <option value="Japan" data-code="+81">Japan</option>
+          <option value="Bangladesh" data-code="+880">Bangladesh</option>
+          <option value="Nepal" data-code="+977">Nepal</option>
+          <option value="Sri Lanka" data-code="+94">Sri Lanka</option>
+          <option value="Other" data-code="other">Other</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="section-title">Your Enquiry</div>
+
+    <div class="form-group">
+      <label for="description">Message</label>
+      <textarea id="description" name="description"></textarea>
+    </div>
+
+    <button type="submit" id="submitBtn" class="submit-btn">Submit Enquiry</button>
+  </form>
+
+  <!-- Thank-you message shown after submit -->
+  <div id="thankYou">
+    <h2>Thank you for contacting CONCOR!</h2>
+    <p>Dear <strong id="ty_name"></strong>, we have received your enquiry.</p>
+    <p>A confirmation email has been sent to <strong id="ty_email"></strong>.<br>
+       Our team will review your requirement and get back to you shortly.</p>
+    <button type="button" class="submit-btn" style="max-width:260px;" onclick="resetForm()">Submit another enquiry</button>
+  </div>
+</div>
+
+<script>
+  var form = document.getElementById('enquiryForm');
+  var codeSel = document.getElementById('country_code');
+  var customCode = document.getElementById('custom_code');
+  var countrySel = document.getElementById('country');
+  var submitted = false;
+
+  function toggleCustomCode() {
+    customCode.style.display = (codeSel.value === 'other') ? 'block' : 'none';
+  }
+  codeSel.addEventListener('change', toggleCustomCode);
+
+  // Picking a country pre-selects its dial code
+  countrySel.addEventListener('change', function () {
+    var code = countrySel.options[countrySel.selectedIndex].getAttribute('data-code');
+    if (code) { codeSel.value = code; toggleCustomCode(); }
+  });
+
+  function setError(fieldId, errId, show) {
+    document.getElementById(errId).style.display = show ? 'block' : 'none';
+    if (fieldId) document.getElementById(fieldId).classList.toggle('invalid', show);
+    return !show;
+  }
+
+  function val(id) { return document.getElementById(id).value.trim(); }
+
+  function validate() {
+    var ok = true;
+    ok = setError('first_name', 'err_first_name', !val('first_name')) && ok;
+    ok = setError('last_name', 'err_last_name', !val('last_name')) && ok;
+    ok = setError('company', 'err_company', !val('company')) && ok;
+    ok = setError('email', 'err_email', !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val('email'))) && ok;
+    ok = setError('city', 'err_city', !val('city')) && ok;
+    ok = setError('state', 'err_state', !val('state')) && ok;
+
+    // Phone: country code + 6-15 digits -> "+91 9876543210"
+    var code = codeSel.value === 'other' ? val('custom_code') : codeSel.value;
+    if (code && code.charAt(0) !== '+') code = '+' + code;
+    var number = val('phone_number').replace(/[\s\-()]/g, '');
+    var phoneOk = /^\+\d{1,4}$/.test(code) && /^\d{6,15}$/.test(number);
+    ok = setError('phone_number', 'err_phone', !phoneOk) && ok;
+    if (phoneOk) document.getElementById('phone').value = code + ' ' + number;
+
+    return ok;
+  }
+
+  form.addEventListener('submit', function (e) {
+    if (!validate()) { e.preventDefault(); return; }
+    submitted = true;
+    var btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.textContent = 'Submitting...';
+  });
+
+  // Salesforce finished processing -> show thank-you message
+  document.getElementById('sf_target').addEventListener('load', function () {
+    if (!submitted) return;
+    submitted = false;
+    document.getElementById('ty_name').textContent = val('first_name') + ' ' + val('last_name');
+    document.getElementById('ty_email').textContent = val('email');
+    form.style.display = 'none';
+    document.getElementById('thankYou').style.display = 'block';
+    window.scrollTo(0, 0);
+  });
+
+  function resetForm() {
+    form.reset();
+    toggleCustomCode();
+    var btn = document.getElementById('submitBtn');
+    btn.disabled = false;
+    btn.textContent = 'Submit Enquiry';
+    document.getElementById('thankYou').style.display = 'none';
+    form.style.display = 'block';
+  }
+</script>
+
+</body>
+</html>
